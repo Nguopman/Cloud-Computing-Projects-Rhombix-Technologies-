@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Photo Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Cloud Photo Gallery</h1>
+      <p>Store and organize your photos in Amazon S3.</p>
+    </div>
+    <button id="refreshBtn" class="secondary-btn">↻ Refresh</button>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="album-controls">
+        <label for="albumSelect">Album</label>
+        <select id="albumSelect"></select>
+        <button id="newAlbumBtn" class="secondary-btn">+ New Album</button>
+      </div>
+
+      <label class="upload-btn">
+        + Upload Photos
+        <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      </label>
+    </section>
+
+    <section id="uploadPanel" class="panel hidden">
+      <div class="panel-heading">
+        <h2>Upload photos</h2>
+        <span id="uploadStatus"></span>
+      </div>
+      <div id="uploadList"></div>
+    </section>
+
+    <section>
+      <div class="gallery-heading">
+        <div>
+          <h2 id="galleryTitle">Photos</h2>
+          <p id="photoCount">0 photos</p>
+        </div>
+      </div>
+
+      <div id="gallery" class="gallery"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🖼️</div>
+        <h3>No photos yet</h3>
+        <p>Upload your first photo to this album.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="close-btn">×</button>
+      <h2>Create album</h2>
+      <input id="albumNameInput" type="text" maxlength="60" placeholder="e.g. Family Trip">
+      <button id="createAlbumBtn" class="primary-btn">Create Album</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
